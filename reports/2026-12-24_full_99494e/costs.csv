@@ -1,0 +1,13 @@
+model_id,kind,n,cost_usd,generation_cost_usd,prompt_tokens,completion_tokens,reasoning_tokens,missing_cost,truncated,empty
+anthropic/claude-opus-5.6,primary,275,1.90292,,26465,89853,10576,0,0,0
+anthropic/claude-opus-5.6,recall_probe,65,0.170904,,25846,3376,8,0,0,0
+deepseek/deepseek-v4.1-flash-1214,primary,275,0.042422142,,24090,136263,94014,0,0,0
+deepseek/deepseek-v4.1-flash-1214,recall_probe,65,0.002558682,,16587,3174,2335,0,0,0
+google/gemini-4-neon,primary,275,3.91704,,28185,255499,200756,0,0,0
+google/gemini-4-neon,recall_probe,65,0.248004,,20228,12488,11758,0,0,0
+mistralai/mistral-5-flash,primary,275,0.057928575,,20475,185929,157681,0,0,0
+mistralai/mistral-5-flash,recall_probe,65,0.0036946649999999998,,14173,7355,6362,0,0,0
+openai/gpt-6.3-astra,primary,275,1.74004,,18650,39771,3716,0,0,0
+openai/gpt-6.3-astra,recall_probe,65,0.159488,,15301,927,0,0,0,0
+thinkingmachines/inkling-2-small,primary,275,0.1690254,,22410,109845,44940,0,0,0
+thinkingmachines/inkling-2-small,recall_probe,65,0.01790435,,22115,9135,6121,0,0,0

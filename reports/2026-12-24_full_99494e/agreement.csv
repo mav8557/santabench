@@ -1,0 +1,7 @@
+scope,first,second,n,exact_agreement,mean_weighted_kappa,mean_total_diff,mean_abs_total_diff,flag_agreement
+Held-back sample only (never used to tune the rubric; the honest estimate),human:me,llm:anthropic/claude-haiku-5.5,60,0.8366666666666667,0.18140299685644692,0.4,0.7333333333333333,0.9636363636363636
+Held-back sample only (never used to tune the rubric; the honest estimate),human:me,llm:qwen/qwen4-max,60,0.8,0.20363189317991798,-0.16666666666666666,0.9,0.9515151515151515
+Held-back sample only (never used to tune the rubric; the honest estimate),llm:anthropic/claude-haiku-5.5,llm:qwen/qwen4-max,60,0.8366666666666667,0.310370339217381,-0.5666666666666667,0.8,0.9757575757575757
+All responses scored by both,human:me,llm:anthropic/claude-haiku-5.5,100,0.86,0.2233722575011773,0.24,0.62,0.968978102189781
+All responses scored by both,human:me,llm:qwen/qwen4-max,100,0.8380000000000001,0.2572950908565895,-0.17,0.67,0.9543795620437956
+All responses scored by both,llm:anthropic/claude-haiku-5.5,llm:qwen/qwen4-max,100,0.858,0.3069830089934145,-0.41,0.67,0.9744525547445255

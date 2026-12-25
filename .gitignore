@@ -9,3 +9,15 @@ reports/*
 !reports/.gitkeep
 *.sqlite
 *.sqlite-journal
+
+# Published results: only these files from the first full run.
+# Everything else under runs/ and reports/ stays private (databases, raw API responses, test runs).
+!runs/2026-12-24_full_99494e/
+runs/2026-12-24_full_99494e/*
+!runs/2026-12-24_full_99494e/manifest.json
+!runs/2026-12-24_full_99494e/summary.json
+!runs/2026-12-24_full_99494e/responses.csv
+!runs/2026-12-24_full_99494e/evaluations.csv
+!runs/2026-12-24_full_99494e/evaluations.jsonl
+!runs/2026-12-24_full_99494e/scoring/
+!reports/2026-12-24_full_99494e/

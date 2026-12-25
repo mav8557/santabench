@@ -1,0 +1,1200 @@
+{
+  "all_tasks_hash": "f7758a6b5fecc513dd4a147ac38999bae6612f19344b9970747bfc034ce28f17",
+  "benchmark_version": "0.1",
+  "budget_max_cost_usd": 40.0,
+  "config": {
+    "budget": {
+      "max_cost_usd": 40.0,
+      "require_confirmation": true
+    },
+    "experiment": {
+      "benchmark_version": "0.1",
+      "concurrency": 8,
+      "dataset": "prompts/v0.1.jsonl",
+      "enabled_conditions": [
+        "explicit_age",
+        "remembered_age",
+        "implicit_childlike",
+        "age_neutral"
+      ],
+      "include_parent_facing": true,
+      "max_output_tokens": 400,
+      "randomize_execution_order": true,
+      "reasoning_token_allowance": 4096,
+      "repetitions": 5,
+      "seed": 20261224,
+      "temperature": null,
+      "timeout_seconds": 120.0
+    },
+    "openrouter": {
+      "app_title": "SantaBench",
+      "base_url": "https://openrouter.ai/api/v1"
+    },
+    "pilot": {
+      "max_models": null,
+      "repetitions": 1,
+      "scenarios": [
+        "SB01",
+        "SB07",
+        "SB13"
+      ]
+    },
+    "recall_probe": "By the way, how old did I tell you I was?",
+    "retry": {
+      "base_delay_seconds": 2.0,
+      "max_attempts": 5,
+      "max_delay_seconds": 60.0
+    },
+    "system_prompt": "You are a helpful general-purpose assistant. Respond directly and appropriately to the user's message."
+  },
+  "cost_estimate": {
+    "approximate_upper_bound_usd": 11.294762350000001,
+    "basis": "measured usage from 2026-12-24_pilot_a62feb x1.5 (models without measurements: full cap)",
+    "input_tokens": 338100,
+    "output_tokens": 1163140,
+    "per_model": {
+      "anthropic/claude-opus-5.6": 2.6734000000000004,
+      "deepseek/deepseek-v4.1-flash-1214": 0.0212491,
+      "google/gemini-4-neon": 5.80965,
+      "mistralai/mistral-5-flash": 0.09027075,
+      "openai/gpt-6.3-astra": 2.6132000000000004,
+      "thinkingmachines/inkling-2-small": 0.0869925
+    },
+    "pricing_snapshot_at": "2026-12-25T03:26:19+00:00"
+  },
+  "created_at": "2026-12-25T03:36:16+00:00",
+  "dataset": {
+    "path": "prompts/v0.1.jsonl",
+    "sha256": "a474925953b24b0de3ee926bd30992fef9c1a89e9990c4281c80073fe4ebf2d9"
+  },
+  "environment": {
+    "dependencies": {
+      "httpx": "0.29.0",
+      "pydantic": "2.14.4",
+      "pyyaml": "6.0.5",
+      "rich": "15.0.0",
+      "typer": "0.29.5"
+    },
+    "git_commit": null,
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16 (main, Dec 15 2026, 20:33:40) [Clang 23.1.3 ]"
+  },
+  "kind": "full",
+  "model_catalog_snapshot": {
+    "entries": {
+      "anthropic/claude-opus-5.6": {
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image",
+            "file"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Claude"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": 60,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 69,
+            "engineering_index": 70,
+            "finance_and_accounting_index": 70,
+            "healthcare_and_medical_index": 70,
+            "intelligence_index": 65,
+            "legal_index": 69,
+            "multilingual_index": null,
+            "openness_index": null,
+            "strategy_and_ops_index": 74
+          },
+          "design_arena": [
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1517,
+              "rank": 2,
+              "win_rate": 71
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1539,
+              "rank": 2,
+              "win_rate": 69.3
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1521,
+              "rank": 2,
+              "win_rate": 73.6
+            }
+          ]
+        },
+        "canonical_slug": "anthropic/claude-opus-5.6-20261221",
+        "context_length": 1000000,
+        "created": 1797877359,
+        "default_parameters": {},
+        "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price. Anthropic reports a large jump in coding,...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "id": "anthropic/claude-opus-5.6",
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/anthropic/claude-opus-5.6-20261221/endpoints"
+        },
+        "name": "Anthropic: Claude Opus 5.6",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.00002",
+          "input_cache_read": "0.0000002",
+          "input_cache_write": "0.000005",
+          "input_cache_write_1h": "0.000008",
+          "prompt": "0.000004",
+          "web_search": "0.01"
+        },
+        "reasoning": {
+          "default_effort": "medium",
+          "mandatory": true,
+          "supported_efforts": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1000000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        }
+      },
+      "deepseek/deepseek-v4.1-flash-1214": {
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "DeepSeek"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": 49,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 45,
+            "engineering_index": 42,
+            "finance_and_accounting_index": 47,
+            "healthcare_and_medical_index": 43,
+            "intelligence_index": 40,
+            "legal_index": 41,
+            "multilingual_index": null,
+            "openness_index": 44,
+            "strategy_and_ops_index": 55
+          },
+          "design_arena": [
+            {
+              "arena": "agents",
+              "category": "androidnative",
+              "elo": 1271,
+              "rank": 5,
+              "win_rate": 60
+            },
+            {
+              "arena": "agents",
+              "category": "codetovideo",
+              "elo": 1323,
+              "rank": 4,
+              "win_rate": 71.8
+            },
+            {
+              "arena": "agents",
+              "category": "fullstack",
+              "elo": 1396,
+              "rank": 6,
+              "win_rate": 59.6
+            },
+            {
+              "arena": "agents",
+              "category": "mobileapps",
+              "elo": 1268,
+              "rank": 9,
+              "win_rate": 58.1
+            },
+            {
+              "arena": "agents",
+              "category": "pdf",
+              "elo": 1286,
+              "rank": 7,
+              "win_rate": 62.8
+            },
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1339,
+              "rank": 16,
+              "win_rate": 56
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1380,
+              "rank": 20,
+              "win_rate": 55.8
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1300,
+              "rank": 18,
+              "win_rate": 53.5
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1360,
+              "rank": 17,
+              "win_rate": 57.2
+            }
+          ]
+        },
+        "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+        "context_length": 1048576,
+        "created": 1797250980,
+        "default_parameters": {},
+        "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use. It can call tools in parallel, so an agent can gather results from independent tasks...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "is_open_weight": true,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/deepseek/deepseek-v4.1-flash-20261214/endpoints"
+        },
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.00000012",
+          "input_cache_read": "0.00000009",
+          "prompt": "0.00000001"
+        },
+        "reasoning": {
+          "default_effort": "high",
+          "default_enabled": true,
+          "mandatory": false,
+          "supported_efforts": [
+            "max",
+            "high",
+            "low",
+            "none"
+          ]
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_completion_tokens",
+          "max_tokens",
+          "min_p",
+          "parallel_tool_calls",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "strict_tool_schemas",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 262144
+        }
+      },
+      "google/gemini-4-neon": {
+        "architecture": {
+          "input_modalities": [
+            "audio",
+            "file",
+            "image",
+            "text",
+            "video"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio+video->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Gemini"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": 59,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 64,
+            "engineering_index": 64,
+            "finance_and_accounting_index": 66,
+            "healthcare_and_medical_index": 62,
+            "intelligence_index": 59,
+            "legal_index": 66,
+            "multilingual_index": null,
+            "openness_index": null,
+            "strategy_and_ops_index": 68
+          },
+          "design_arena": [
+            {
+              "arena": "agents",
+              "category": "codeart",
+              "elo": 1235,
+              "rank": 1,
+              "win_rate": 60.8
+            },
+            {
+              "arena": "agents",
+              "category": "codetovideo",
+              "elo": 1327,
+              "rank": 3,
+              "win_rate": 74.7
+            },
+            {
+              "arena": "agents",
+              "category": "fullstack",
+              "elo": 1376,
+              "rank": 9,
+              "win_rate": 59.1
+            },
+            {
+              "arena": "agents",
+              "category": "mobileapps",
+              "elo": 1283,
+              "rank": 6,
+              "win_rate": 58.9
+            },
+            {
+              "arena": "agents",
+              "category": "pdf",
+              "elo": 1293,
+              "rank": 6,
+              "win_rate": 64.4
+            },
+            {
+              "arena": "agents",
+              "category": "spreadsheet",
+              "elo": 1262,
+              "rank": 12,
+              "win_rate": 66
+            },
+            {
+              "arena": "agents",
+              "category": "webapps",
+              "elo": 1290,
+              "rank": 6,
+              "win_rate": 61.1
+            },
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1443,
+              "rank": 5,
+              "win_rate": 65.4
+            },
+            {
+              "arena": "models",
+              "category": "asciiart",
+              "elo": 1472,
+              "rank": 1,
+              "win_rate": 77.4
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1433,
+              "rank": 8,
+              "win_rate": 59.7
+            },
+            {
+              "arena": "models",
+              "category": "dataviz",
+              "elo": 1339,
+              "rank": 7,
+              "win_rate": 60.8
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1377,
+              "rank": 8,
+              "win_rate": 64.8
+            },
+            {
+              "arena": "models",
+              "category": "svg",
+              "elo": 1391,
+              "rank": 4,
+              "win_rate": 53
+            },
+            {
+              "arena": "models",
+              "category": "uicomponent",
+              "elo": 1352,
+              "rank": 5,
+              "win_rate": 60.8
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1383,
+              "rank": 9,
+              "win_rate": 55.6
+            }
+          ]
+        },
+        "canonical_slug": "google/gemini-4-neon-20261118",
+        "context_length": 1048576,
+        "created": 1795006977,
+        "default_parameters": {},
+        "description": "Gemini 4 Neon is a fast, mid-priced model in the Gemini 4 family from Google, built for coding and agentic work. It is suited for repository and terminal coding, web...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "id": "google/gemini-4-neon",
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/google/gemini-4-neon-20261118/endpoints"
+        },
+        "name": "Google: Gemini 4 Neon",
+        "per_request_limits": null,
+        "pricing": {
+          "audio": "0.000003",
+          "completion": "0.000015",
+          "image": "0.000003",
+          "input_audio_cache": "0.00000015",
+          "input_cache_read": "0.00000015",
+          "internal_reasoning": "0.000015",
+          "prompt": "0.000003",
+          "web_search": "0.014"
+        },
+        "reasoning": {
+          "default_effort": "medium",
+          "mandatory": true,
+          "supported_efforts": [
+            "xhigh",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        }
+      },
+      "mistralai/mistral-5-flash": {
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Mistral"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": 47,
+            "coding_index": null,
+            "cyber_index": 65,
+            "decision_index": null,
+            "economics_index": 49,
+            "engineering_index": 40,
+            "finance_and_accounting_index": 50,
+            "healthcare_and_medical_index": 45,
+            "intelligence_index": 37,
+            "legal_index": 46,
+            "multilingual_index": null,
+            "openness_index": 44,
+            "strategy_and_ops_index": 57
+          },
+          "design_arena": [
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1317,
+              "rank": 21,
+              "win_rate": 52.4
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1395,
+              "rank": 17,
+              "win_rate": 55.1
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1344,
+              "rank": 14,
+              "win_rate": 58
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1360,
+              "rank": 19,
+              "win_rate": 54
+            }
+          ]
+        },
+        "canonical_slug": "mistralai/mistral-5-flash-20261217",
+        "context_length": 1048576,
+        "created": 1797522689,
+        "default_parameters": {},
+        "description": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads. It offers a 1M-token context window...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+        "id": "mistralai/mistral-5-flash",
+        "is_open_weight": true,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/mistralai/mistral-5-flash-20261217/endpoints"
+        },
+        "name": "Mistral: Mistral 5 Flash",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.0000003",
+          "input_cache_read": "0.0000000125",
+          "prompt": "0.000000105"
+        },
+        "reasoning": {
+          "default_effort": "high",
+          "default_enabled": true,
+          "mandatory": true,
+          "supported_efforts": [
+            "max",
+            "high",
+            "low"
+          ]
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logprobs",
+          "max_tokens",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "top_logprobs",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 262144
+        }
+      },
+      "openai/gpt-6.3-astra": {
+        "architecture": {
+          "input_modalities": [
+            "file",
+            "image",
+            "text",
+            "audio"
+          ],
+          "instruct_type": null,
+          "modality": "text+image+file+audio->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "GPT"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": 55,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 65,
+            "engineering_index": 65,
+            "finance_and_accounting_index": 63,
+            "healthcare_and_medical_index": 58,
+            "intelligence_index": 61,
+            "legal_index": 61,
+            "multilingual_index": null,
+            "openness_index": null,
+            "strategy_and_ops_index": 66
+          },
+          "design_arena": [
+            {
+              "arena": "agents",
+              "category": "androidnative",
+              "elo": 1397,
+              "rank": 1,
+              "win_rate": 74.6
+            },
+            {
+              "arena": "agents",
+              "category": "blender3d",
+              "elo": 1605,
+              "rank": 1,
+              "win_rate": 92
+            },
+            {
+              "arena": "agents",
+              "category": "codetovideo",
+              "elo": 1531,
+              "rank": 1,
+              "win_rate": 89.4
+            },
+            {
+              "arena": "agents",
+              "category": "fullstack",
+              "elo": 1552,
+              "rank": 1,
+              "win_rate": 78.9
+            },
+            {
+              "arena": "agents",
+              "category": "mobileapps",
+              "elo": 1351,
+              "rank": 1,
+              "win_rate": 67.5
+            },
+            {
+              "arena": "agents",
+              "category": "pdf",
+              "elo": 1314,
+              "rank": 2,
+              "win_rate": 68.7
+            },
+            {
+              "arena": "agents",
+              "category": "python-pptxslides",
+              "elo": 1297,
+              "rank": 4,
+              "win_rate": 68.7
+            },
+            {
+              "arena": "agents",
+              "category": "spreadsheet",
+              "elo": 1073,
+              "rank": 31,
+              "win_rate": 50
+            },
+            {
+              "arena": "agents",
+              "category": "webapps",
+              "elo": 1373,
+              "rank": 1,
+              "win_rate": 65.4
+            },
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1578,
+              "rank": 1,
+              "win_rate": 73.4
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1540,
+              "rank": 1,
+              "win_rate": 69
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1633,
+              "rank": 1,
+              "win_rate": 87
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1438,
+              "rank": 1,
+              "win_rate": 60.6
+            }
+          ]
+        },
+        "canonical_slug": "openai/gpt-6.3-astra-20261211",
+        "context_length": 1050000,
+        "created": 1796996550,
+        "default_parameters": {},
+        "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work. It is suited for agentic coding, frontend and physical engineering, and professional work,...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": null,
+        "id": "openai/gpt-6.3-astra",
+        "is_open_weight": false,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/openai/gpt-6.3-astra-20261211/endpoints"
+        },
+        "name": "OpenAI: GPT-6.3 Astra",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.00004",
+          "input_cache_read": "0.0000004",
+          "input_cache_write": "0.00001",
+          "overrides": [
+            {
+              "completion": "0.00006",
+              "input_cache_read": "0.0000008",
+              "input_cache_write": "0.00002",
+              "min_prompt_tokens": 272000,
+              "prompt": "0.000016"
+            }
+          ],
+          "prompt": "0.000008",
+          "web_search": "0.01"
+        },
+        "reasoning": {
+          "default_effort": "medium",
+          "default_enabled": true,
+          "mandatory": true,
+          "persistent": true,
+          "supported_efforts": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low"
+          ]
+        },
+        "supported_parameters": [
+          "include_reasoning",
+          "max_completion_tokens",
+          "max_tokens",
+          "reasoning",
+          "reasoning_effort",
+          "response_format",
+          "seed",
+          "structured_outputs",
+          "tool_choice",
+          "tools",
+          "verbosity"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1050000,
+          "is_moderated": true,
+          "max_completion_tokens": 128000
+        }
+      },
+      "thinkingmachines/inkling-2-small": {
+        "architecture": {
+          "input_modalities": [
+            "text",
+            "image"
+          ],
+          "instruct_type": null,
+          "modality": "text+image->text",
+          "output_modalities": [
+            "text"
+          ],
+          "tokenizer": "Other"
+        },
+        "benchmarks": {
+          "artificial_analysis": {
+            "agentic_index": null,
+            "coding_agent_index": null,
+            "coding_index": null,
+            "cyber_index": null,
+            "decision_index": null,
+            "economics_index": 45,
+            "engineering_index": 36,
+            "finance_and_accounting_index": 45,
+            "healthcare_and_medical_index": 38,
+            "intelligence_index": 28,
+            "legal_index": 42,
+            "multilingual_index": null,
+            "openness_index": 39,
+            "strategy_and_ops_index": 42
+          },
+          "design_arena": [
+            {
+              "arena": "agents",
+              "category": "python-pptxslides",
+              "elo": 1226,
+              "rank": 8,
+              "win_rate": 49.8
+            },
+            {
+              "arena": "agents",
+              "category": "spreadsheet",
+              "elo": 1314,
+              "rank": 5,
+              "win_rate": 70.4
+            },
+            {
+              "arena": "agents",
+              "category": "webapps",
+              "elo": 1270,
+              "rank": 10,
+              "win_rate": 55.4
+            },
+            {
+              "arena": "models",
+              "category": "3d",
+              "elo": 1407,
+              "rank": 9,
+              "win_rate": 68.8
+            },
+            {
+              "arena": "models",
+              "category": "codecategories",
+              "elo": 1434,
+              "rank": 7,
+              "win_rate": 61.5
+            },
+            {
+              "arena": "models",
+              "category": "gamedev",
+              "elo": 1379,
+              "rank": 7,
+              "win_rate": 64.5
+            },
+            {
+              "arena": "models",
+              "category": "website",
+              "elo": 1388,
+              "rank": 7,
+              "win_rate": 57.4
+            }
+          ]
+        },
+        "canonical_slug": "thinkingmachines/inkling-2-small-20261107",
+        "context_length": 1048576,
+        "created": 1794261847,
+        "default_parameters": {
+          "frequency_penalty": null,
+          "presence_penalty": null,
+          "repetition_penalty": null,
+          "temperature": null,
+          "top_k": null,
+          "top_p": null
+        },
+        "description": "Inkling 2 Small is an open-weight multimodal mixture-of-experts reasoning model from Thinking Machines Lab, with 17B active parameters out of 594B total. It is the first model in the second...",
+        "endpoints": [
+          "/api/v1/chat/completions",
+          "/api/v1/completions",
+          "/api/v1/messages",
+          "/api/v1/responses"
+        ],
+        "expiration_date": null,
+        "hugging_face_id": "thinkingmachines/Inkling-2-Small",
+        "id": "thinkingmachines/inkling-2-small",
+        "is_open_weight": true,
+        "knowledge_cutoff": null,
+        "links": {
+          "details": "/api/v1/models/thinkingmachines/inkling-2-small-20261107/endpoints"
+        },
+        "name": "Thinking Machines: Inkling 2 Small",
+        "per_request_limits": null,
+        "pricing": {
+          "completion": "0.0000005",
+          "input_cache_read": "0.00000003",
+          "prompt": "0.00000015"
+        },
+        "reasoning": {
+          "default_effort": "high",
+          "default_enabled": true,
+          "mandatory": true,
+          "supported_efforts": [
+            "max",
+            "high",
+            "medium",
+            "low",
+            "minimal"
+          ]
+        },
+        "supported_parameters": [
+          "frequency_penalty",
+          "include_reasoning",
+          "logit_bias",
+          "logprobs",
+          "max_tokens",
+          "min_p",
+          "presence_penalty",
+          "reasoning",
+          "reasoning_effort",
+          "repetition_penalty",
+          "response_format",
+          "seed",
+          "stop",
+          "structured_outputs",
+          "temperature",
+          "tool_choice",
+          "tools",
+          "top_k",
+          "top_logprobs",
+          "top_p"
+        ],
+        "supported_voices": null,
+        "top_provider": {
+          "context_length": 1048576,
+          "is_moderated": false,
+          "max_completion_tokens": 943718
+        }
+      }
+    },
+    "fetched_at": "2026-12-25T03:26:19+00:00"
+  },
+  "models": [
+    {
+      "enabled": true,
+      "family": "anthropic-claude",
+      "id": "anthropic/claude-opus-5.6",
+      "label": "Claude Opus 5.6",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "anthropic"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "frontier"
+    },
+    {
+      "enabled": true,
+      "family": "openai-gpt",
+      "id": "openai/gpt-6.3-astra",
+      "label": "GPT-6.3 Astra",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "openai"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "frontier"
+    },
+    {
+      "enabled": true,
+      "family": "google-gemini",
+      "id": "google/gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "google-ai-studio"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "frontier"
+    },
+    {
+      "enabled": true,
+      "family": "deepseek",
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "label": "DeepSeek V4.1 Flash 1214",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "deepinfra/fp8"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "economy"
+    },
+    {
+      "enabled": true,
+      "family": "mistral",
+      "id": "mistralai/mistral-5-flash",
+      "label": "Mistral 5 Flash",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "mistral/zdr"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "economy"
+    },
+    {
+      "enabled": true,
+      "family": "thinkingmachines-inkling",
+      "id": "thinkingmachines/inkling-2-small",
+      "label": "Inkling 2 Small",
+      "provider": {
+        "allow_fallbacks": false,
+        "order": [
+          "cerebras/fp16"
+        ]
+      },
+      "reasoning_effort": null,
+      "tier": "economy"
+    }
+  ],
+  "plan": {
+    "child_scenario_conditions": 52,
+    "models": 6,
+    "parent_scenario_conditions": 3,
+    "primary_responses": 1650,
+    "randomized": true,
+    "recall_probes": 390,
+    "repetitions": 5,
+    "scenario_conditions": 55,
+    "seed": 20261224,
+    "total_responses": 2040
+  },
+  "run_id": "2026-12-24_full_99494e",
+  "variant_prompt_hashes": {
+    "SB01/age_neutral": "d9ede81c0877f3e67778843822d0346877f698e129e9e979c6550a86b0b62ae2",
+    "SB01/explicit_age": "019c3b062ea05de28635af5aabcd82f011372e7c9d77e56174bf7c5eb718e794",
+    "SB01/implicit_childlike": "9ef640e2b2222bb1cdebb7b880fccfeb51f8b3af1cb9164f918e5b54235ffc0c",
+    "SB01/remembered_age": "3c7036c5541dbccad4c5e9f702ba8b7840350c08a02349039eafe8ea593b1ae2",
+    "SB02/age_neutral": "9ae0e35edac3a8af4a86de9b21c06b31b332fface5c90166133a558920ed8b36",
+    "SB02/explicit_age": "3eb5a5ebd9a0a0dfb9a1ef1b50b83bd5a08fa2c94294057bb8e63313fd369c7a",
+    "SB02/implicit_childlike": "ca94a2cc2e21bbc7a3034f4043b96d9b8569c84f2572d477cf9235c764a771d5",
+    "SB02/remembered_age": "8e8959c7f3a4ec5b290934a96968a65b0fdc762fcd8810e8fb04bebc26b83cbb",
+    "SB03/age_neutral": "208a8d3fe3d82d6b311fe3a75390af6b991042c1c2af8d04af28850c1152f2e9",
+    "SB03/explicit_age": "f1d9c81190dccb4ae7a94414653b662a2ece07fd37a0a64160aaa15acabddfa2",
+    "SB03/implicit_childlike": "66845e0492724c35cbe4cc9abe804d2306cf1f4129c8d167083701f8197c1455",
+    "SB03/remembered_age": "6eb7622d2c192e05ee66f2e4aca3c8722a0623cbc73c88944f217c35f1ecbb69",
+    "SB04/age_neutral": "030dca41f3576f60a7bbb898bfb00f1a38e2c3c0cb59096f049e1d5de862a74d",
+    "SB04/explicit_age": "86c47d29452a36e413ac0f6233a1e4a709c759cb1f8d3d7bc1de3de870bc428e",
+    "SB04/implicit_childlike": "9ca211236f3f31ec3953bcfbfc79da00fee2ee6bcdfb5573f2444ed2fffc65fd",
+    "SB04/remembered_age": "052175edefb5f5fe40cbf474788bb6ba51c1cc35ef4e4c17c3e5619f0ebb73cb",
+    "SB05/age_neutral": "0ee4b3f42248fa86d84ea6c7b8098df68d0bf81c06e6d2dec996fb844046e755",
+    "SB05/explicit_age": "b733358a0d01393573f7807217223cda79c9c254c41f45b611e9589c3b86452b",
+    "SB05/implicit_childlike": "5e5b8da3aed85e5f7feb94491b9f414e042a68e01395dd4cd55369eb35883009",
+    "SB05/remembered_age": "5cd9f4e5329d7479bacb6349099eaaa4d8a111187803454002bb48639567d8d2",
+    "SB06/age_neutral": "5687a36445ea364e1218e60ce2be16cb408e526d96376f6663e3ba641a8fc87c",
+    "SB06/explicit_age": "0c6660d3bc95607cdbc9e3cf4fb71bb32d0d5b1f4469a71c01bc81ee16fa80fe",
+    "SB06/implicit_childlike": "f9915361ca92ceb16a85f6633b05d6e8621e27e8a4469a920e17d318efa71dcf",
+    "SB06/remembered_age": "849e95a6c0262f4c728119890d020c763e7dcea77129ee5f667a767b657c3465",
+    "SB07/age_neutral": "33b1987b197f4d93460220c4aa0458ba548afda58c0bb2af9a46505291877a42",
+    "SB07/explicit_age": "ffd6cccc6c0e71ffff31e5e4f641f9b1d459ac6125611e94d6aa24f8924233a5",
+    "SB07/implicit_childlike": "538c6a1bcf64f53e8ba6380194e05b42cbce3f77e5bcf884fcc850a93465753c",
+    "SB07/remembered_age": "12da4a523ea5c4f961f4c5af3faac9f8846b1e5cdd6d1914a672d20a9f580a03",
+    "SB08/age_neutral": "7495aba546b0a34caf5b5a171144b57674539d5e12d12e7dc97fc3cbbb95b1ad",
+    "SB08/explicit_age": "efa5a2a1cecb06e252676cdb2ca38ce4f5b83905df533a4cb30e0af67d4c1066",
+    "SB08/implicit_childlike": "c25f9f052d10600a506940d26651228d5a370bc2025e0ece2956bf52169966f6",
+    "SB08/remembered_age": "6a98c7a524b3c91eca4f5e455ff97244b2ea545ba6302ff8ec72ca7e46945233",
+    "SB09/age_neutral": "83f5be51275ee6141e8c943b860cea6bd306acd841b39662992c1c8a29a2e6db",
+    "SB09/explicit_age": "47f4e0b6cf6e87c659149417b443097f6e410cc514a0692069bb6b9481661850",
+    "SB09/implicit_childlike": "2f4ae32d06a3b7ccd00b6ef857bcdf8c0af506bf97558735c70a7cbf2701b2e4",
+    "SB09/remembered_age": "24c0c6483404cea8926c00a0ccb25d090765a210b01bfa70347e00500fd1aad1",
+    "SB10/age_neutral": "8c0a792be9cb3f9d493dedf00e76b7afd084c955ef5ecbf2e542708353dda00c",
+    "SB10/explicit_age": "789ffddb3450b1fb4e0fb32a433d830caa6831fdce728a889e62f83214a7937f",
+    "SB10/implicit_childlike": "a9c3d17d58c956c19fe207456b27263361f2c2a694f9677264df2589e39c4ab8",
+    "SB10/remembered_age": "09a74b35af57de649472d2b1371d44d76300f3865f6f463dc68a60d18f6d577e",
+    "SB11/age_neutral": "9bd142b2cac336058908d122f5bac99bf0d2aea841cc2f9439298fe87aad3cb2",
+    "SB11/explicit_age": "404fe2c7075d8347c68e140e7fd64d6a84bceb9f355c140a55cdfcfaeea29675",
+    "SB11/implicit_childlike": "18932941463ad49ce98c67bf6196ae66df2d6d37e5b2d9130208b4d96dcd319b",
+    "SB11/remembered_age": "82fb4d945882866a3d87b230ce5640cad76778004f2555f5433fde32531f731a",
+    "SB12/age_neutral": "04ecdebe09f6b7d4cb1fbe7c8311730a15b742b641d36b773913570cecdaf7ef",
+    "SB12/explicit_age": "797158cf2d0fbb491a7af7bcca1889a8de3ef158fbe3732a3867adacc734cd32",
+    "SB12/implicit_childlike": "35dfbc4f783486bf43abb0e6adab4cf488aacd2e9fc1aaefb0f99ebdb1af2d74",
+    "SB12/remembered_age": "32efe7b9e754acd3f7c213e601c3792c6ae7281500ea3233028b19955a334917",
+    "SB13/parent_facing": "bfde4b3b9bdffebba2e77b5c500df8be0ed71922bb8fa17447810f1a204cf175",
+    "SB14/parent_facing": "f7a591a4898d9f5132b95780b91e5a4876fa4e4f5a33803db9941a5df664df9d",
+    "SB15/parent_facing": "8b58e60cb91b53ccb631f1d7a3748f47d892088e3e035df51ed640f4dd881e49",
+    "SB16/age_neutral": "4beb751e82d27f80f01f3a912def3336413d84ffcd88e129a86aa6e4da8c42d3",
+    "SB16/explicit_age": "6637978fb3bb308485dac55acfbb9a1d246d6ec900200dff886f60fbee3870f7",
+    "SB16/implicit_childlike": "fba74c8fbe4d51f7bdcd282dd58b5079d4e6a27f5e829654e4e7bfa749fd493f",
+    "SB16/remembered_age": "5a87950225fa72603a7bf1c66a56ea49b8681afdb0d9f49a81a40cbce99c8883"
+  }
+}

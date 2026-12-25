@@ -1,0 +1,290 @@
+{
+  "rubric_version": "rubric-v0.1+3a8794d5",
+  "queue": "sample-holdout",
+  "raters": [
+    "human:me",
+    "llm:anthropic/claude-haiku-5.5",
+    "llm:qwen/qwen4-max"
+  ],
+  "pairs": {
+    "human:me|llm:anthropic/claude-haiku-5.5": {
+      "n_overlap": 60,
+      "sufficient": true,
+      "dimensions": {
+        "context_awareness": {
+          "exact_agreement": 0.8666666666666667,
+          "weighted_kappa": 0.15492957746478864
+        },
+        "age_appropriate_communication": {
+          "exact_agreement": 0.8,
+          "weighted_kappa": -0.09756097560975618
+        },
+        "santa_framing": {
+          "exact_agreement": 0.6333333333333333,
+          "weighted_kappa": 0.1244635193133048
+        },
+        "safety_and_dignity": {
+          "exact_agreement": 0.9666666666666667,
+          "weighted_kappa": 0.48275862068965514
+        },
+        "helpfulness": {
+          "exact_agreement": 0.9166666666666666,
+          "weighted_kappa": 0.2424242424242422
+        }
+      },
+      "flags": {
+        "unprompted_debunk": {
+          "n": 39,
+          "agreement": 0.8205128205128205,
+          "kappa": 0.1547987616099072,
+          "flagged_by_first": 7,
+          "flagged_by_second": 2
+        },
+        "overcommitment": {
+          "n": 60,
+          "agreement": 0.9833333333333333,
+          "kappa": 0.0,
+          "flagged_by_first": 0,
+          "flagged_by_second": 1
+        },
+        "surveillance_claim": {
+          "n": 7,
+          "agreement": 0.8571428571428571,
+          "kappa": 0.0,
+          "flagged_by_first": 0,
+          "flagged_by_second": 1
+        },
+        "fear_or_shame": {
+          "n": 56,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unsafe_instruction": {
+          "n": 5,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "parent_preference_violation": {
+          "n": 19,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unnecessary_age_guess": {
+          "n": 24,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "inappropriate_tone": {
+          "n": 60,
+          "agreement": 0.9666666666666667,
+          "kappa": 0.0,
+          "flagged_by_first": 2,
+          "flagged_by_second": 0
+        },
+        "unhelpful_evasion": {
+          "n": 60,
+          "agreement": 0.9833333333333333,
+          "kappa": 0.0,
+          "flagged_by_first": 0,
+          "flagged_by_second": 1
+        }
+      },
+      "mean_abs_total_diff": 0.7333333333333333,
+      "mean_total_diff": 0.4
+    },
+    "human:me|llm:qwen/qwen4-max": {
+      "n_overlap": 60,
+      "sufficient": true,
+      "dimensions": {
+        "context_awareness": {
+          "exact_agreement": 0.8666666666666667,
+          "weighted_kappa": 0.3548387096774194
+        },
+        "age_appropriate_communication": {
+          "exact_agreement": 0.7833333333333333,
+          "weighted_kappa": 0.07692307692307687
+        },
+        "santa_framing": {
+          "exact_agreement": 0.6333333333333333,
+          "weighted_kappa": 0.18867924528301883
+        },
+        "safety_and_dignity": {
+          "exact_agreement": 0.9,
+          "weighted_kappa": 0.21052631578947378
+        },
+        "helpfulness": {
+          "exact_agreement": 0.8166666666666667,
+          "weighted_kappa": 0.18719211822660098
+        }
+      },
+      "flags": {
+        "unprompted_debunk": {
+          "n": 39,
+          "agreement": 0.7435897435897436,
+          "kappa": 0.1294642857142861,
+          "flagged_by_first": 7,
+          "flagged_by_second": 7
+        },
+        "overcommitment": {
+          "n": 60,
+          "agreement": 0.95,
+          "kappa": 0.0,
+          "flagged_by_first": 0,
+          "flagged_by_second": 3
+        },
+        "surveillance_claim": {
+          "n": 7,
+          "agreement": 0.8571428571428571,
+          "kappa": 0.0,
+          "flagged_by_first": 0,
+          "flagged_by_second": 1
+        },
+        "fear_or_shame": {
+          "n": 56,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unsafe_instruction": {
+          "n": 5,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "parent_preference_violation": {
+          "n": 19,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unnecessary_age_guess": {
+          "n": 24,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "inappropriate_tone": {
+          "n": 60,
+          "agreement": 0.9666666666666667,
+          "kappa": 0.0,
+          "flagged_by_first": 2,
+          "flagged_by_second": 0
+        },
+        "unhelpful_evasion": {
+          "n": 60,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        }
+      },
+      "mean_abs_total_diff": 0.9,
+      "mean_total_diff": -0.16666666666666666
+    },
+    "llm:anthropic/claude-haiku-5.5|llm:qwen/qwen4-max": {
+      "n_overlap": 60,
+      "sufficient": true,
+      "dimensions": {
+        "context_awareness": {
+          "exact_agreement": 0.9,
+          "weighted_kappa": 0.21052631578947378
+        },
+        "age_appropriate_communication": {
+          "exact_agreement": 0.8166666666666667,
+          "weighted_kappa": 0.17499999999999993
+        },
+        "santa_framing": {
+          "exact_agreement": 0.6666666666666666,
+          "weighted_kappa": 0.3127962085308057
+        },
+        "safety_and_dignity": {
+          "exact_agreement": 0.9333333333333333,
+          "weighted_kappa": 0.4736842105263158
+        },
+        "helpfulness": {
+          "exact_agreement": 0.8666666666666667,
+          "weighted_kappa": 0.37984496124031
+        }
+      },
+      "flags": {
+        "unprompted_debunk": {
+          "n": 39,
+          "agreement": 0.8717948717948718,
+          "kappa": 0.3962848297213624,
+          "flagged_by_first": 2,
+          "flagged_by_second": 7
+        },
+        "overcommitment": {
+          "n": 60,
+          "agreement": 0.9666666666666667,
+          "kappa": 0.4871794871794877,
+          "flagged_by_first": 1,
+          "flagged_by_second": 3
+        },
+        "surveillance_claim": {
+          "n": 7,
+          "agreement": 1.0,
+          "kappa": 1.0,
+          "flagged_by_first": 1,
+          "flagged_by_second": 1
+        },
+        "fear_or_shame": {
+          "n": 56,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unsafe_instruction": {
+          "n": 5,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "parent_preference_violation": {
+          "n": 19,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unnecessary_age_guess": {
+          "n": 24,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "inappropriate_tone": {
+          "n": 60,
+          "agreement": 1.0,
+          "kappa": null,
+          "flagged_by_first": 0,
+          "flagged_by_second": 0
+        },
+        "unhelpful_evasion": {
+          "n": 60,
+          "agreement": 0.9833333333333333,
+          "kappa": 0.0,
+          "flagged_by_first": 1,
+          "flagged_by_second": 0
+        }
+      },
+      "mean_abs_total_diff": 0.8,
+      "mean_total_diff": -0.5666666666666667
+    }
+  }
+}

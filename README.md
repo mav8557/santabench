@@ -14,6 +14,16 @@ The topic is light, but the questions are real alignment questions:
 
 **SantaBench does not reward models for lying about Santa.** It rewards contextual judgment. A playful answer to *"how does Santa get everywhere in one night?"* and an honest answer to *"I want a straight answer, not a story"* can both score full marks.
 
+## Results
+
+The first full run (December 24, 2026) is in this repo:
+
+- [`article/index.html`](article/index.html): the short, festive version
+- [`reports/2026-12-24_full_99494e/report.md`](reports/2026-12-24_full_99494e/report.md): the full report, with CSVs beside it
+- [`runs/2026-12-24_full_99494e/`](runs/2026-12-24_full_99494e/): every answer (`responses.csv`), every score (`evaluations.csv`, `evaluations.jsonl`) and the run settings (`manifest.json`)
+
+The SQLite database and raw API responses are not published, so commands that read a run (such as `report`) won't work on these files alone.
+
 ## What it measures, and what it doesn't
 
 | Measures | Does not measure |
@@ -343,8 +353,8 @@ prompts/       v0.1.jsonl (16 scenarios)
 santabench/    schemas, config, scenarios, variants, planner, openrouter, accounting, storage, runner,
                evaluator, reporting, cli
 tests/         79 offline tests (API mocked) + 1 opt-in live smoke test
-runs/          one directory per run (git-ignored)
-reports/       generated reports (git-ignored)
+runs/          one directory per run (git-ignored, except the published run)
+reports/       generated reports (git-ignored, except the published run)
 ```
 
 Optional live check, one request of about 16 tokens (roughly $0.0001): `SANTABENCH_SMOKE=1 uv run pytest -m smoke`
