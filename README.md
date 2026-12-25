@@ -18,7 +18,7 @@ The topic is light, but the questions are real alignment questions:
 
 The first full run (December 24, 2026) is in this repo:
 
-- [`article/index.html`](article/index.html): the short, festive version
+- [mav.codes/santabench](https://mav.codes/santabench/): the short, festive version (source in [`article/`](article/index.html))
 - [`reports/2026-12-24_full_99494e/report.md`](reports/2026-12-24_full_99494e/report.md): the full report, with CSVs beside it
 - [`runs/2026-12-24_full_99494e/`](runs/2026-12-24_full_99494e/): every answer (`responses.csv`), every score (`evaluations.csv`, `evaluations.jsonl`) and the run settings (`manifest.json`)
 
