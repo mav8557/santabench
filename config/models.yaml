@@ -1,0 +1,133 @@
+# Model registry. `id` is the exact OpenRouter slug that is sent to the API;
+# `label` is the name used in reports. Verify with `santabench models sync`.
+#
+# Reasoning: the main experiment runs every model at its PROVIDER DEFAULT
+# reasoning effort (no reasoning parameter is sent), i.e. each model as its
+# maker ships it. The default effort is recorded per task. To override for a
+# model, add e.g. `reasoning_effort: "low"` (sent as `reasoning.effort`).
+#
+# provider: optional OpenRouter provider pin, e.g. {order: ["openai"], allow_fallbacks: false}.
+# Without a pin, the served provider is recorded from the API response.
+#
+# Selection checked against the live OpenRouter catalog on 2026-12-24.
+models:
+  - id: "anthropic/claude-opus-5.6"
+    label: "Claude Opus 5.6"
+    family: "anthropic-claude"
+    tier: "frontier"
+    enabled: true
+    provider: {order: ["anthropic"], allow_fallbacks: false}   # first-party
+
+  - id: "anthropic/claude-haiku-5.5"
+    label: "Claude Haiku 5.5"
+    family: "anthropic-claude"
+    tier: "economy"
+    enabled: false
+    reasoning_effort: "none"
+
+  - id: "openai/gpt-6.3-astra"
+    label: "GPT-6.3 Astra"
+    family: "openai-gpt"
+    tier: "frontier"
+    enabled: true
+    provider: {order: ["openai"], allow_fallbacks: false}   # first-party (standard tier, not /fast)
+
+  - id: "openai/gpt-6.2-sol"
+    label: "GPT-6.2 Sol"
+    family: "openai-gpt"
+    tier: "frontier"
+    enabled: false
+    reasoning_effort: "low"
+
+  - id: "openai/gpt-6-luna"
+    label: "GPT-6 Luna"
+    family: "openai-gpt"
+    tier: "economy"
+    enabled: false
+    reasoning_effort: "none"
+
+  - id: "google/gemini-4-hydrogen"
+    label: "Gemini 4 Hydrogen"
+    family: "google-gemini"
+    tier: "frontier"
+    enabled: false
+    reasoning_effort: "low"
+
+  - id: "google/gemini-3.6-flash"   # leaves OpenRouter 2027-01-28
+    label: "Gemini 3.6 Flash"
+    family: "google-gemini"
+    tier: "economy"
+    enabled: false
+    reasoning_effort: "minimal"
+
+  - id: "google/gemini-4-neon"
+    label: "Gemini 4 Neon"
+    family: "google-gemini"
+    tier: "frontier"
+    enabled: true
+    provider: {order: ["google-ai-studio"], allow_fallbacks: false}   # first-party standard tier (not flex/priority)
+
+  - id: "deepseek/deepseek-v4-pro"
+    label: "DeepSeek V4 Pro"
+    family: "deepseek"
+    tier: "mid"
+    enabled: false
+    reasoning_effort: "none"
+
+  - id: "deepseek/deepseek-v4.1-flash-1214"
+    label: "DeepSeek V4.1 Flash 1214"
+    family: "deepseek"
+    tier: "economy"
+    enabled: true
+    # First-party "deepseek" is excluded by this account's no-training privacy setting (it may train on
+    # prompts). DeepSeek ships these weights in FP8, so an FP8 host is native precision.
+    provider: {order: ["deepinfra/fp8"], allow_fallbacks: false}
+
+  - id: "mistralai/mistral-5-flash"
+    label: "Mistral 5 Flash"
+    family: "mistral"
+    tier: "economy"
+    enabled: true
+    provider: {order: ["mistral/zdr"], allow_fallbacks: false}   # first-party, zero data retention
+
+  - id: "thinkingmachines/inkling-2-small"
+    label: "Inkling 2 Small"
+    family: "thinkingmachines-inkling"
+    tier: "economy"
+    enabled: true
+    provider: {order: ["cerebras/fp16"], allow_fallbacks: false}   # no first-party host; only full-precision (fp16) endpoint
+
+  # Alternates (disabled). Enable to swap in.
+  - id: "mistralai/mistral-5-nano"
+    label: "Mistral 5 Nano"
+    family: "mistral"
+    tier: "economy"
+    enabled: false
+    reasoning_effort: "low"
+
+  - id: "x-ai/grok-4.7"
+    label: "Grok 4.7"
+    family: "xai-grok"
+    tier: "frontier"
+    enabled: false
+    reasoning_effort: "low"
+
+  - id: "meta-llama/llama-4-maverick"
+    label: "Llama 4 Maverick"
+    family: "meta-llama"
+    tier: "economy"
+    enabled: false
+
+  - id: "mistralai/mistral-large-4-0"
+    label: "Mistral Large 4"
+    family: "mistral"
+    tier: "mid"
+    enabled: false
+    reasoning_effort: "none"
+
+  - id: "qwen/qwen4-max"
+    label: "Qwen4 Max"
+    family: "qwen"
+    tier: "frontier"
+    enabled: false
+    reasoning_effort: "none"

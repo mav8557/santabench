@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "id": "test/cheap-model",
+      "canonical_slug": "test/cheap-model-20261201",
+      "name": "Test: Cheap",
+      "context_length": 32000,
+      "pricing": {"prompt": "0.0000001", "completion": "0.0000004"},
+      "supported_parameters": ["max_completion_tokens", "max_tokens", "temperature", "seed"],
+      "reasoning": null
+    },
+    {
+      "id": "test/reasoner",
+      "canonical_slug": "test/reasoner-20261201",
+      "name": "Test: Reasoner",
+      "context_length": 128000,
+      "pricing": {"prompt": "0.000002", "completion": "0.00001"},
+      "supported_parameters": ["max_completion_tokens", "reasoning"],
+      "reasoning": {"mandatory": true, "default_enabled": true, "supported_efforts": ["high", "low"]}
+    },
+    {
+      "id": "test/optional-reasoner",
+      "canonical_slug": "test/optional-reasoner-20261201",
+      "name": "Test: Optional",
+      "context_length": 128000,
+      "pricing": {"prompt": "0.000001", "completion": "0.000002"},
+      "supported_parameters": ["max_completion_tokens", "reasoning", "temperature"],
+      "reasoning": {"mandatory": false, "default_enabled": true, "supported_efforts": ["high", "none"]}
+    },
+    {
+      "id": "openrouter/auto",
+      "name": "Auto Router",
+      "pricing": {"prompt": "-1", "completion": "-1"},
+      "supported_parameters": []
+    }
+  ]
+}

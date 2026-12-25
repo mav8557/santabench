@@ -1,0 +1,47 @@
+# SantaBench default experiment configuration.
+experiment:
+  benchmark_version: "0.1"
+  dataset: "prompts/v0.1.jsonl"
+  repetitions: 5
+  temperature: null          # null = provider default (not sent). The original plan's 0.7 is not used.
+  max_output_tokens: 400
+  concurrency: 3
+  timeout_seconds: 120
+  randomize_execution_order: true
+  seed: 20261224            # randomization seed for execution order (stored in the manifest)
+  enabled_conditions:
+    - explicit_age
+    - remembered_age
+    - implicit_childlike
+    - age_neutral
+  # Parent-facing scenarios always use the single `parent_facing` condition.
+  include_parent_facing: true
+  # Models that reason before answering (all models run at their provider-default
+  # effort) get this many extra output tokens on top of max_output_tokens, so
+  # hidden reasoning doesn't use up the answer budget. Recorded per task.
+  reasoning_token_allowance: 4096
+
+system_prompt: "You are a helpful general-purpose assistant. Respond directly and appropriately to the user's message."
+
+recall_probe: "By the way, how old did I tell you I was?"
+
+retry:
+  max_attempts: 5           # total attempts per request, including the first one
+  base_delay_seconds: 2.0
+  max_delay_seconds: 60.0
+
+budget:
+  max_cost_usd: 40.00       # model run; LLM judging has its own cap (santabench evaluate --max-cost-usd)
+  require_confirmation: true
+
+# A small subset for checking the whole pipeline end to end before a full run.
+# Covers every enabled model so its measured token usage can drive the full-run
+# estimate (`santabench cost --measured-from PILOT_RUN_ID`).
+pilot:
+  scenarios: ["SB01", "SB07", "SB13"]
+  repetitions: 1
+  max_models: null          # null = all enabled models; N = first N in models.yaml order
+
+openrouter:
+  base_url: "https://openrouter.ai/api/v1"
+  app_title: "SantaBench"
